@@ -1,0 +1,375 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>BOOT FAILURE — HAPPIEST BIRTHDAY RAKSHANA</title>
+<style>
+  :root{
+    --bg:#000;
+    --card-bg: rgba(8,8,10,0.6);
+    --gold1: #fff5cc;
+    --gold2: #ffcc33;
+    --gold3: #b8860b;
+  }
+  html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;}
+  body{
+    background: radial-gradient(ellipse at bottom, rgba(20,20,30,1) 0%, rgba(2,2,5,1) 60%), var(--bg);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+
+  /* Stars canvas full screen */
+  #stars{
+    position:fixed; inset:0; z-index:0;
+    pointer-events:none;
+    background:transparent;
+  }
+
+  /* soft nebula gradient */
+  .nebula {
+    position:fixed; inset:0; z-index:0; opacity:0.35;
+    background:
+      radial-gradient(600px 300px at 10% 20%, rgba(90,20,120,0.12), transparent 15%),
+      radial-gradient(700px 400px at 85% 80%, rgba(30,60,120,0.12), transparent 15%),
+      radial-gradient(500px 350px at 45% 50%, rgba(200,140,40,0.06), transparent 10%);
+    mix-blend-mode:screen;
+  }
+
+  /* center card */
+  .card {
+    position:relative;
+    z-index:2;
+    width:min(920px,92%);
+    max-width:1100px;
+    padding:36px;
+    border-radius:20px;
+    background: linear-gradient(180deg, rgba(10,10,12,0.65), rgba(6,6,8,0.4));
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6), 0 0 120px rgba(255,200,80,0.02) inset;
+    border:1px solid rgba(255,220,130,0.06);
+    display:flex;
+    gap:20px;
+    align-items:center;
+    justify-content:space-between;
+    overflow:visible;
+  }
+
+  /* left column: text */
+  .content {
+    flex:1;
+    padding:12px 18px;
+  }
+
+  .boot {
+    display:inline-block;
+    font-family: 'Courier New', Courier, monospace;
+    color:#ffdca8;
+    font-weight:700;
+    letter-spacing:0.6px;
+    font-size:18px;
+    opacity:0.95;
+    transform-origin:left;
+    animation: glitch 3.5s ease-in-out infinite;
+  }
+
+  @keyframes glitch {
+    0%{ transform: translateX(0); filter: drop-shadow(0 0 0 rgba(255,0,0,0)); }
+    10%{ transform: translateX(-2px) skewX(-0.6deg); }
+    20%{ transform: translateX(2px) skewX(0.6deg); }
+    30%{ transform: translateX(-1px); }
+    40%{ transform: translateX(0); }
+    100%{ transform: translateX(0); }
+  }
+
+  .small {
+    font-size:14px;color:#cfcfcf;margin-top:8px;opacity:0.9;
+  }
+
+  .error-code{ margin-top:12px; font-family:monospace; color:#ffdca8; font-weight:700;}
+  .reason{ margin-top:8px; color:#e9e7df; opacity:0.95; }
+
+  .solution {
+    margin-top:16px;
+    padding:12px;
+    background:linear-gradient(90deg, rgba(255,230,190,0.04), rgba(255,240,210,0.02));
+    border-radius:10px;
+    border:1px solid rgba(255,200,80,0.06);
+    color:#fff9ec;
+    font-weight:600;
+  }
+
+  /* golden shining text */
+  .golden {
+    display:inline-block;
+    font-weight:900;
+    letter-spacing:4px;
+    font-size:30px;
+    margin-top:20px;
+    background: linear-gradient(90deg, var(--gold1), var(--gold2), var(--gold1));
+    background-size:200% 100%;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    text-shadow:
+       0 0 18px rgba(255,215,100,0.25),
+       0 0 40px rgba(255,185,60,0.08);
+    animation: goldShift 3.5s linear infinite;
+    padding:6px 14px;
+    border-radius:10px;
+  }
+
+  @keyframes goldShift {
+    0%{ background-position:0% 50%; filter:drop-shadow(0 0 0 rgba(255,200,90,0));}
+    50%{ background-position:100% 50%; filter:drop-shadow(0 0 18px rgba(255,185,60,0.6));}
+    100%{ background-position:0% 50%; }
+  }
+
+  /* shine sweep */
+  .golden::after{
+    content:"";
+    position:absolute;
+    left:-40%;
+    top:0;
+    width:40%;
+    height:100%;
+    transform:skewX(-18deg);
+    background: linear-gradient(90deg, rgba(255,255,255,0.0), rgba(255,255,255,0.35), rgba(255,255,255,0.0));
+    animation: sweep 4s linear infinite;
+    pointer-events:none;
+    mix-blend-mode:screen;
+  }
+  @keyframes sweep {
+    0%{ left:-40%; }
+    50%{ left:120%; opacity:1; }
+    100%{ left:120%; }
+  }
+
+  /* floating hearts container */
+  #floating-hearts{
+    position:absolute;
+    inset:auto 10px 10px auto;
+    width:260px;height:260px;
+    pointer-events:none;
+  }
+  .heart{
+    position:absolute;
+    font-size:20px;
+    opacity:0.9;
+    transform-origin:center;
+    animation: heartFloat linear infinite;
+    text-shadow:0 6px 18px rgba(0,0,0,0.5);
+  }
+  @keyframes heartFloat{
+    0%{ transform: translateY(30px) scale(0.9); opacity:0; }
+    20%{ opacity:1; }
+    100%{ transform: translateY(-280px) scale(1.1); opacity:0; }
+  }
+
+  /* sparkles around text */
+  .sparkle {
+    position:absolute;
+    width:6px;height:6px;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, #fff, rgba(255,255,255,0));
+    box-shadow:0 0 8px rgba(255,240,180,0.9);
+    filter:blur(0.4px);
+    opacity:0.9;
+    transform:translate(-50%,-50%) scale(0.8);
+    animation: twinkle linear infinite;
+  }
+  @keyframes twinkle{
+    0%{ opacity:0.2; transform:scale(0.6) }
+    50%{ opacity:1; transform:scale(1.15) }
+    100%{ opacity:0.2; transform:scale(0.8) }
+  }
+
+  /* right side decoration: big circle / image */
+  .decor {
+    width:340px; height:340px; border-radius:20px;
+    background: linear-gradient(180deg, rgba(255,230,180,0.03), rgba(255,200,80,0.03));
+    display:flex;align-items:center;justify-content:center;position:relative;
+    overflow:visible;
+  }
+  .portrait {
+    width:300px; height:300px; border-radius:14px; overflow:hidden;
+    border: 2px solid rgba(255,220,120,0.06);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .portrait img{ width:100%; height:100%; object-fit:cover; display:block; filter: saturate(1.05) contrast(1.03) brightness(0.98); }
+
+  /* small footer */
+  .share {
+    font-size:12px;color:#d6d6d6;margin-top:10px;opacity:0.9;
+  }
+
+  /* responsive */
+  @media (max-width:880px){
+    .card{ flex-direction:column; align-items:center; gap:18px; padding:22px; }
+    .decor{ width:86%; height:260px; }
+    .portrait{ width:86%; height:220px; }
+  }
+</style>
+</head>
+<body>
+  <canvas id="stars"></canvas>
+  <div class="nebula" aria-hidden="true"></div>
+
+  <div class="card" role="main" aria-label="Birthday Boot Failure Message Card">
+    <div class="content">
+      <div class="boot">⚠️ BOOT FAILURE</div>
+      <div class="small">System cannot start.</div>
+
+      <div class="error-code">Error Code: R-2025</div>
+      <div class="reason"><strong>Reason:</strong> Birthday girl "RAKSHANA" overloaded the charm limit.</div>
+
+      <div class="solution"><strong>Solution:</strong> Wish her Happy Birthday Immediately.</div>
+
+      <div style="position:relative; margin-top:18px;">
+        <div class="golden" id="goldText">!!! 💖💞 HAPPIEST BIRTHDAY RAKSHANA 💞💖 !!!</div>
+
+        <!-- sparkles -->
+        <div id="sparklesContainer" aria-hidden="true"></div>
+      </div>
+
+      <div class="share">Open this in Chrome and show her — Looks best in full-screen.</div>
+    </div>
+
+    <div class="decor" aria-hidden="true">
+      <div class="portrait" title="Birthday portrait">
+        <!-- User uploaded image included here using local path from session -->
+        <img src="/mnt/data/9d49835c-b965-4676-9ecb-0f6d74aba850.jpg" alt="Birthday portrait"/>
+      </div>
+    </div>
+
+    <div id="floating-hearts" aria-hidden="true"></div>
+  </div>
+
+<script>
+/* ======= Stars canvas ======= */
+const canvas = document.getElementById('stars');
+const ctx = canvas.getContext('2d');
+let w = canvas.width = innerWidth;
+let h = canvas.height = innerHeight;
+let stars = [];
+const STAR_COUNT = Math.floor((w*h)/9000);
+
+function rand(min,max){ return Math.random()*(max-min)+min; }
+
+function initStars(){
+  stars = [];
+  for(let i=0;i<STAR_COUNT;i++){
+    stars.push({
+      x: Math.random()*w,
+      y: Math.random()*h,
+      r: Math.random()*1.2+0.2,
+      alpha: Math.random()*0.9+0.1,
+      vx: (Math.random()-0.5)*0.02,
+      vy: -Math.random()*0.15 - 0.02,
+      tw: Math.random()*3000+1000
+    });
+  }
+}
+function resize(){ w=canvas.width=innerWidth; h=canvas.height=innerHeight; initStars(); }
+addEventListener('resize', resize);
+initStars();
+
+let last = performance.now();
+function step(now){
+  const dt = now - last;
+  last = now;
+  ctx.clearRect(0,0,w,h);
+  // subtle gradient
+  const g = ctx.createLinearGradient(0,0,w,h);
+  g.addColorStop(0, 'rgba(0,0,0,0)');
+  g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0,0,w,h);
+
+  for(let s of stars){
+    s.y += s.vy * (dt/16);
+    s.x += s.vx * (dt/16);
+    if(s.y < -10) { s.y = h+10; s.x = Math.random()*w; }
+    if(s.x < -10) s.x = w+10;
+    if(s.x > w+10) s.x = -10;
+    // twinkle
+    const t = (Math.sin(now/s.tw)+1)/2;
+    ctx.beginPath();
+    ctx.globalAlpha = s.alpha * (0.5 + 0.5*t);
+    ctx.fillStyle = "#ffffff";
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+  requestAnimationFrame(step);
+}
+requestAnimationFrame(step);
+
+/* ===== Floating hearts generation ===== */
+const hearts = document.getElementById('floating-hearts');
+function spawnHearts(){
+  const emojis = ['💖','💞','💘','💗','💝'];
+  for(let i=0;i<8;i++){
+    const el = document.createElement('div');
+    el.className = 'heart';
+    el.style.left = (Math.random()*80 + 10) + 'px';
+    el.style.bottom = (Math.random()*20 + 8) + 'px';
+    el.style.fontSize = (Math.random()*28 + 16) + 'px';
+    el.style.animationDuration = (Math.random()*6 + 4) + 's';
+    el.style.opacity = 0;
+    el.style.transform = 'translateY(30px) scale(0.95)';
+    el.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    hearts.appendChild(el);
+    // remove after animate
+    setTimeout(()=> el.remove(), 12000);
+  }
+}
+setInterval(spawnHearts, 1600);
+spawnHearts();
+
+/* ===== sparkles around text ===== */
+const sparkles = document.getElementById('sparklesContainer');
+function makeSparkle(x,y,delay){
+  const s = document.createElement('div');
+  s.className='sparkle';
+  s.style.left = x + 'px';
+  s.style.top = y + 'px';
+  s.style.animationDuration = (Math.random()*1.5 + 0.6) + 's';
+  s.style.animationDelay = (delay || 0) + 's';
+  sparkles.appendChild(s);
+  setTimeout(()=> s.remove(), 2500);
+}
+
+function burstSparkles(){
+  const rect = document.getElementById('goldText').getBoundingClientRect();
+  for(let i=0;i<14;i++){
+    const x = Math.random()*rect.width + rect.left - rect.width*0.1;
+    const y = Math.random()*rect.height + rect.top - rect.height*0.3;
+    makeSparkle(x, y, Math.random()*0.6);
+  }
+}
+setInterval(burstSparkles, 2000);
+burstSparkles();
+
+/* small interactive: click the text to pulse hearts */
+document.getElementById('goldText').addEventListener('click', ()=>{
+  for(let i=0;i<6;i++){ spawnHearts(); }
+});
+
+/* Accessibility: allow keyboard activation */
+document.getElementById('goldText').setAttribute('tabindex', '0');
+document.getElementById('goldText').addEventListener('keydown', (e)=>{
+  if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); for(let i=0;i<6;i++) spawnHearts(); }
+});
+
+/* make sure image loads (fallback) */
+const img = document.querySelector('.portrait img');
+img.onerror = ()=> {
+  img.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><rect width="100%" height="100%" fill="%23011116"/><text x="50%" y="50%" fill="%23fff" font-size="24" text-anchor="middle" dominant-baseline="middle">Happy Birthday</text></svg>';
+};
+
+</script>
+</body>
+</html>
